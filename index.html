@@ -12516,6 +12516,9 @@ showLevel();restoreDiy();syncTopUi();startGame(initialIndex);background()
     r=c.createRadialGradient(w*0.5,h*1.06,0,w*0.5,h*1.06,Math.max(w,h)*0.72);
     r.addColorStop(0,'rgba(148,104,70,.26)'); r.addColorStop(1,'rgba(148,104,70,0)');
     c.fillStyle=r; c.fillRect(0,0,w,h);
+    r=c.createRadialGradient(w*0.5,h*0.42,0,w*0.5,h*0.42,Math.max(w,h)*0.62);
+    r.addColorStop(0,'rgba(255,255,255,.55)'); r.addColorStop(0.55,'rgba(255,253,248,.18)'); r.addColorStop(1,'rgba(255,253,248,0)');
+    c.fillStyle=r; c.fillRect(0,0,w,h);
     bokeh(c,w,h,'rgba(255,255,255,.40)',9,7919);
     r=c.createRadialGradient(w*0.5,h*0.46,Math.min(w,h)*0.22,w*0.5,h*0.54,Math.max(w,h)*0.80);
     r.addColorStop(0,'rgba(72,42,22,0)'); r.addColorStop(1,'rgba(72,42,22,.24)');
@@ -12532,6 +12535,9 @@ showLevel();restoreDiy();syncTopUi();startGame(initialIndex);background()
     c.fillStyle=r; c.fillRect(0,0,w,h);
     r=c.createRadialGradient(w*0.78,h*0.82,0,w*0.78,h*0.82,Math.max(w,h)*0.7);
     r.addColorStop(0,'rgba(126,120,255,.14)'); r.addColorStop(1,'rgba(126,120,255,0)');
+    c.fillStyle=r; c.fillRect(0,0,w,h);
+    r=c.createRadialGradient(w*0.5,h*0.42,0,w*0.5,h*0.42,Math.max(w,h)*0.62);
+    r.addColorStop(0,'rgba(255,236,214,.12)'); r.addColorStop(0.55,'rgba(255,236,214,.03)'); r.addColorStop(1,'rgba(255,236,214,0)');
     c.fillStyle=r; c.fillRect(0,0,w,h);
     bokeh(c,w,h,'rgba(255,255,255,.07)',10,104729);
     r=c.createRadialGradient(w*0.5,h*0.46,Math.min(w,h)*0.20,w*0.5,h*0.54,Math.max(w,h)*0.82);
