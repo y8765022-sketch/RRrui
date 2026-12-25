@@ -12648,9 +12648,24 @@ showLevel();restoreDiy();syncTopUi();startGame(initialIndex);background()
       var warm=c.createBiquadFilter(); warm.type='peaking'; warm.frequency.value=190; warm.Q.value=0.9; warm.gain.value=2.2;
       var air=c.createBiquadFilter(); air.type='highshelf'; air.frequency.value=6200; air.gain.value=1.8;
       var dry=c.createGain(); dry.gain.value=0.92;
-      var wet=c.createGain(); wet.gain.value=0.17;
       origConnect.call(input,comp); origConnect.call(comp,hp); origConnect.call(hp,warm); origConnect.call(warm,air);
       origConnect.call(air,dry); origConnect.call(dry,real);
+      /* 便宜的小房间混响：3 条带反馈的延迟 + 低通，比卷积省很多 CPU */
+      var revSum=c.createGain(); revSum.gain.value=0.22;
+      var revLp=c.createBiquadFilter(); revLp.type='lowpass'; revLp.frequency.value=3200; revLp.Q.value=0.6;
+      origConnect.call(revSum,revLp); origConnect.call(revLp,real);
+      [0.017,0.029,0.043].forEach(function(dt,i){
+        var d=c.createDelay(0.2); d.delayTime.value=dt;
+        var fb=c.createGain(); fb.gain.value=0.24-i*0.05;
+        origConnect.call(air,d); origConnect.call(d,fb); origConnect.call(fb,d); origConnect.call(d,revSum);
+      });
+      /* 轻微立体声展宽：12ms 延迟 + 声像 */
+      if(c.createStereoPanner){
+        var hd=c.createDelay(0.1); hd.delayTime.value=0.012;
+        var hp2=c.createStereoPanner(); hp2.pan.value=-0.55;
+        var hg=c.createGain(); hg.gain.value=0.16;
+        origConnect.call(air,hd); origConnect.call(hd,hg); origConnect.call(hg,hp2); origConnect.call(hp2,real);
+      }
       ch={input:input}; chains.set(c,ch); return ch;
     }catch(e){ return null; }
   }
