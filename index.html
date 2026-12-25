@@ -251,7 +251,7 @@ footer button{height:11.4cqw}
   body.dark{background:#14121a}
   /* 捏捏本体：加柔和投影 + 轻微提饱和 */
   #surface{
-    filter: drop-shadow(0 12px 22px rgba(80,45,25,.22)) drop-shadow(0 3px 6px rgba(80,45,25,.18)) saturate(1.06) contrast(1.04);
+    filter: drop-shadow(0 16px 26px rgba(70,38,18,.26)) drop-shadow(0 4px 8px rgba(70,38,18,.22)) brightness(1.02) saturate(1.10) contrast(1.05);
   }
   /* 按钮：磨砂玻璃质感 */
   .round, #tools button, footer button, #done, #studioSave{
@@ -12546,6 +12546,35 @@ showLevel();restoreDiy();syncTopUi();startGame(initialIndex);background()
     grain(c,w,h,0.14);
   };
   try{ woodCache=null; darkWoodCache=null; woodSize=''; lastDark=null; background(true); }catch(e){}
+})();
+</script>
+
+<script id="rrrui-fx2">
+(function(){
+  var head=document.head||document.documentElement;
+  var st=document.createElement('style');
+  st.textContent='@keyframes rrDrift{0%{transform:translate3d(-3%,-2%,0) scale(1.03)}100%{transform:translate3d(4%,3%,0) scale(1.08)}}';
+  head.appendChild(st);
+
+  var wood=document.getElementById('wood');
+  if(wood){
+    var light=document.createElement('div');
+    light.id='rr-light';
+    light.style.cssText='position:fixed;inset:0;pointer-events:none;overflow:hidden;';
+    light.innerHTML='<div style="position:absolute;inset:-25%;background:radial-gradient(45% 40% at 30% 16%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%),radial-gradient(42% 36% at 78% 80%, rgba(255,206,160,.32), rgba(255,206,160,0) 70%);mix-blend-mode:soft-light;animation:rrDrift 28s ease-in-out infinite alternate;will-change:transform"></div>';
+    wood.parentNode.insertBefore(light, wood.nextSibling);
+  }
+
+  var board=document.getElementById('board');
+  if(board){
+    var ao=document.createElement('div');
+    ao.style.cssText='position:absolute;left:4%;top:8%;right:4%;bottom:4%;pointer-events:none;background:radial-gradient(closest-side, rgba(70,42,22,.22), rgba(70,42,22,.08) 55%, rgba(70,42,22,0) 78%);filter:blur(4px);';
+    board.insertBefore(ao, board.firstChild);
+
+    var gloss=document.createElement('div');
+    gloss.style.cssText='position:absolute;inset:0;pointer-events:none;border-radius:50%;background:radial-gradient(36% 28% at 30% 22%, rgba(255,255,255,.55), rgba(255,255,255,0) 68%),radial-gradient(26% 20% at 76% 80%, rgba(255,255,255,.22), rgba(255,255,255,0) 70%);mix-blend-mode:overlay;';
+    board.appendChild(gloss);
+  }
 })();
 </script>
 </body></html>
