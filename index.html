@@ -12649,16 +12649,8 @@ showLevel();restoreDiy();syncTopUi();startGame(initialIndex);background()
       var air=c.createBiquadFilter(); air.type='highshelf'; air.frequency.value=6200; air.gain.value=1.8;
       var dry=c.createGain(); dry.gain.value=0.92;
       var wet=c.createGain(); wet.gain.value=0.17;
-      var conv=c.createConvolver();
-      var len=Math.floor(c.sampleRate*0.55), ir=c.createBuffer(2,len,c.sampleRate);
-      for(var k=0;k<2;k++){
-        var d=ir.getChannelData(k);
-        for(var i=0;i<len;i++){ var t=i/len; d[i]=(Math.random()*2-1)*Math.pow(1-t,3.2)*(1-Math.exp(-i/120)); }
-      }
-      conv.buffer=ir;
       origConnect.call(input,comp); origConnect.call(comp,hp); origConnect.call(hp,warm); origConnect.call(warm,air);
       origConnect.call(air,dry); origConnect.call(dry,real);
-      origConnect.call(air,conv); origConnect.call(conv,wet); origConnect.call(wet,real);
       ch={input:input}; chains.set(c,ch); return ch;
     }catch(e){ return null; }
   }
@@ -12694,30 +12686,4 @@ showLevel();restoreDiy();syncTopUi();startGame(initialIndex);background()
 })();
 </script>
 
-<script id="rrrui-crispy">
-(function(){
-  function run(){
-    if(typeof items==='undefined'||typeof choose!=='function') return false;
-    var keep=[];
-    for(var i=0;i<items.length;i++){
-      if(items[i] && items[i][3]==='脆皮') keep.push(i);
-    }
-    if(!keep.length) return false;
-    try{ window.getFullOrder=function(){ return keep.slice(); }; }catch(e){}
-    try{
-      CATALOG_SERIES.length=0;
-      CATALOG_SERIES.push({key:'all', label:'脆皮', ids:function(){ return keep.slice(); }});
-    }catch(e){}
-    try{
-      var c=document.getElementById('count');
-      if(c) c.onclick=function(){ nextItem(); };
-    }catch(e){}
-    try{ choose(keep[0]); }catch(e){}
-    return true;
-  }
-  if(!run()){
-    var n=0, t=setInterval(function(){ if(run()||++n>40) clearInterval(t); }, 150);
-  }
-})();
-</script>
 </body></html>
